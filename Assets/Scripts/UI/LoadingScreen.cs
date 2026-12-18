@@ -14,7 +14,7 @@ namespace ArrowEscape.UI
     ///   1. File > New Scene (Basic), save it as Assets/Scenes/Boot.unity.
     ///   2. Create an empty object, Add Component > Loading Screen. Drag your splash into Splash Art.
     ///   3. File > Build Profiles > Scene List: add Boot and drag it to the TOP (index 0), then your game scene.
-    ///   4. Set Next Scene to the game scene's name (later: "MainMenu").
+    ///   4. Set Next Scene to the game scene's name.
     /// No canvas or objects needed; it builds its own UI when the game starts.
     /// </summary>
     public class LoadingScreen : MonoBehaviour
@@ -56,7 +56,7 @@ namespace ArrowEscape.UI
         [SerializeField] private Color textColor = Color.white;
 
         [Header("Your own canvas (optional)")]
-        [Tooltip("A canvas you designed for the loading screen (right-click this component > Build UI makes one to edit).\n" +
+        [Tooltip("A canvas you designed for the loading screen.\n" +
                  "Empty = built automatically from the settings above.")]
         [SerializeField] private Canvas screenCanvas;
         [Tooltip("Image whose Fill Amount shows progress (Image Type = Filled). Optional.")]
@@ -149,25 +149,6 @@ namespace ArrowEscape.UI
         }
 
         // ---------------------------------------------------------------- UI
-
-#if UNITY_EDITOR
-        /// <summary>Creates the loading canvas in the scene so you can lay it out by hand (splash, bar, text).</summary>
-        [ContextMenu("Build UI")]
-        private void BuildUIInEditor()
-        {
-            if (screenCanvas != null &&
-                !UnityEditor.EditorUtility.DisplayDialog("Build UI", "A canvas is already assigned. Build a new one?", "Build", "Cancel"))
-                return;
-            var root = BuildUI();
-            root.transform.SetParent(transform, false);
-            _group.alpha = 1f; // visible while editing; it fades in from 0 when the game runs
-            screenCanvas = root.GetComponent<Canvas>();
-            progressFill = _fill;
-            progressLabel = _label;
-            UnityEditor.Undo.RegisterCreatedObjectUndo(root, "Build Loading UI");
-            UnityEditor.EditorUtility.SetDirty(this);
-        }
-#endif
 
         private GameObject BuildUI()
         {

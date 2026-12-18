@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace ArrowEscape.UI
 {
     /// <summary>
-    /// Connects a normal uGUI hierarchy (made in the editor, see Tools > Arrow Escape > Create HUD)
+    /// Connects a normal uGUI hierarchy (the HUD canvas in the scene)
     /// to the game. It does not build anything itself: restyle, move or swap sprites freely,
     /// as long as the references below stay assigned. Every reference is optional (null = skipped).
     ///
@@ -56,8 +56,7 @@ namespace ArrowEscape.UI
         [SerializeField] private TMP_Text secondaryLabel;
 
         [Header("Lose panel (optional)")]
-        [Tooltip("A separate panel shown when the player loses. Empty = the End Panel above is used for losing too.\n" +
-                 "Right-click GameHud > Build Lose Panel to create one to style.")]
+        [Tooltip("A separate panel shown when the player loses. Empty = the End Panel above is used for losing too.")]
         [SerializeField] private GameObject losePanel;
         public GameObject LosePanel => losePanel;
         [SerializeField] private TMP_Text loseTitleLabel;
@@ -329,79 +328,6 @@ namespace ArrowEscape.UI
         }
 
         // ---------------------------------------------------------------- end panel
-
-#if UNITY_EDITOR
-        /// <summary>Creates a simple, wired lose panel next to the End Panel (dim background, box, title, stats, Retry).</summary>
-        [ContextMenu("Build Lose Panel")]
-        private void BuildLosePanel()
-        {
-            Transform parent = endPanel != null ? endPanel.transform.parent : GetComponentInParent<Canvas>()?.transform;
-            if (parent == null) { Debug.LogError("GameHud: put GameHud in a Canvas (or set the End Panel) first.", this); return; }
-            var font = endTitle != null ? endTitle.font : null;
-
-            var panel = NewUi("LosePanel", parent);
-            Stretch(panel);
-            var dim = panel.gameObject.AddComponent<Image>();
-            dim.color = new Color(0f, 0f, 0f, 0.6f); // also blocks taps on the board behind it
-
-            var box = NewUi("Box", panel);
-            box.sizeDelta = new Vector2(820f, 640f);
-            var boxImage = box.gameObject.AddComponent<Image>();
-            var endBox = endPanel != null ? endPanel.transform.Find("Box") : null;
-            var endBoxImage = endBox != null ? endBox.GetComponent<Image>() : null;
-            if (endBoxImage != null) { boxImage.sprite = endBoxImage.sprite; boxImage.type = endBoxImage.type; boxImage.color = endBoxImage.color; }
-            else boxImage.color = new Color(0.16f, 0.17f, 0.22f);
-
-            loseTitleLabel = NewText("Title", box, font, 80f, new Vector2(0f, 190f), new Vector2(760f, 120f));
-            loseTitleLabel.text = loseTitle;
-            loseStatsLabel = NewText("Stats", box, font, 36f, new Vector2(0f, 40f), new Vector2(760f, 120f));
-            loseStatsLabel.text = "Time: 0:00   Taps: 0   Mistakes: 0";
-
-            var retry = NewUi("RetryButton", box);
-            retry.sizeDelta = new Vector2(460f, 130f);
-            retry.anchoredPosition = new Vector2(0f, -180f);
-            var retryImage = retry.gameObject.AddComponent<Image>();
-            retryImage.color = new Color(1f, 0.78f, 0.25f);
-            loseRetryButton = retry.gameObject.AddComponent<Button>();
-            loseRetryButton.targetGraphic = retryImage;
-            var label = NewText("Label", retry, font, 56f, Vector2.zero, Vector2.zero);
-            Stretch(label.rectTransform);
-            label.text = retryText;
-            label.color = new Color(0.15f, 0.12f, 0.05f);
-
-            losePanel = panel.gameObject;
-            losePanel.SetActive(false);
-            UnityEditor.Undo.RegisterCreatedObjectUndo(losePanel, "Build Lose Panel");
-            UnityEditor.EditorUtility.SetDirty(this);
-            UnityEditor.Selection.activeGameObject = losePanel;
-        }
-
-        private static RectTransform NewUi(string name, Transform parent)
-        {
-            var rt = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
-            rt.SetParent(parent, false);
-            return rt;
-        }
-
-        private static void Stretch(RectTransform rt)
-        {
-            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
-        }
-
-        private static TextMeshProUGUI NewText(string name, Transform parent, TMP_FontAsset font, float size, Vector2 pos, Vector2 box)
-        {
-            var t = NewUi(name, parent).gameObject.AddComponent<TextMeshProUGUI>();
-            if (font != null) t.font = font;
-            t.fontSize = size;
-            t.alignment = TextAlignmentOptions.Center;
-            t.textWrappingMode = TextWrappingModes.Normal;
-            t.raycastTarget = false;
-            t.rectTransform.anchoredPosition = pos;
-            t.rectTransform.sizeDelta = box;
-            return t;
-        }
-#endif
 
         private IEnumerator ShowEndPanel(SessionState state)
         {

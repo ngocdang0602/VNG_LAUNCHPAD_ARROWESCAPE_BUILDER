@@ -105,12 +105,6 @@ namespace ArrowEscape.Audio
 
         private readonly AudioSource[] _music = new AudioSource[2]; // two, so tracks can crossfade
 
-        private void Update()
-        {
-            bool mute = !GameSettings.MusicOn; // the menu's Music switch
-            foreach (var m in _music) if (m != null) m.mute = mute;
-        }
-
         /// <summary>Background music: runs for the whole game, across scenes. The Sound switch mutes it too.</summary>
         private System.Collections.IEnumerator MusicLoop()
         {
@@ -252,22 +246,6 @@ namespace ArrowEscape.Audio
                     OnLevelStarted(_bootstrap.Session, null, _bootstrap.LevelIndex, 0);
             }
             HookUi();
-        }
-
-        /// <summary>Right-click the SoundManager component (in Play mode, under DontDestroyOnLoad) to hear every sound.</summary>
-        [ContextMenu("Play All Sounds (test)")]
-        private void PlayAllTest() => StartCoroutine(PlayAllRoutine());
-
-        private System.Collections.IEnumerator PlayAllRoutine()
-        {
-            Debug.Log($"SoundManager test: Sound {(GameSettings.SoundOn ? "ON" : "OFF")}, listener volume {AudioListener.volume}, " +
-                      $"library {(_library != null ? "found" : "missing (placeholders)")}");
-            foreach (SoundId id in System.Enum.GetValues(typeof(SoundId)))
-            {
-                Debug.Log("Playing " + id);
-                Play(id);
-                yield return new WaitForSecondsRealtime(0.8f);
-            }
         }
 
         private void OnLevelStarted(GameSession session, LevelData data, int index, int count)

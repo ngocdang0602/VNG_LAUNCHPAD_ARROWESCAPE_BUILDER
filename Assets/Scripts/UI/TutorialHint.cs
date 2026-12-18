@@ -13,8 +13,7 @@ namespace ArrowEscape.UI
     /// It picks a FREE arrow (one CheckMove says escapes), so the first tap always succeeds.
     /// Hides after the first successful tap; after a wrong tap it moves to another free arrow.
     ///
-    /// Setup: none (it creates itself, with a placeholder hand). To use your own art:
-    ///   right-click the component > Build UI, then swap the Hand image's sprite / move the text.
+    /// Setup: none (it creates itself, with a placeholder hand). To use your own art, assign Hand Sprite.
     /// The hand image should point UP with its fingertip at the top-centre (or set Fingertip Offset).
     /// </summary>
     public class TutorialHint : MonoBehaviour
@@ -27,7 +26,7 @@ namespace ArrowEscape.UI
         [Tooltip("Seconds after the level starts (lets the transition finish).")]
         [SerializeField] private float delay = 0.6f;
 
-        [Header("UI (Build UI creates these)")]
+        [Header("UI (empty = made automatically)")]
         [Tooltip("Your hand icon, pointing UP. Empty = built-in placeholder hand.")]
         [SerializeField] private Sprite handSprite;
         [Tooltip("Hand height in UI pixels (width follows the sprite's shape).")]
@@ -195,7 +194,6 @@ namespace ArrowEscape.UI
 
         // ---------------------------------------------------------------- build
 
-        [ContextMenu("Build UI")]
         private void BuildUI()
         {
             // Inside a canvas already (e.g. your HUD)? Use its root canvas, so it fills the screen with the same

@@ -22,27 +22,6 @@ namespace ArrowEscape
             }
         }
 
-        private const string MusicKey = "ArrowEscape.MusicOn";
-        private const string UnlockedKey = "ArrowEscape.UnlockedLevels";
-
-        /// <summary>Background music on/off (the Sound switch still mutes everything).</summary>
-        public static bool MusicOn
-        {
-            get => PlayerPrefs.GetInt(MusicKey, 1) == 1;
-            set { PlayerPrefs.SetInt(MusicKey, value ? 1 : 0); PlayerPrefs.Save(); }
-        }
-
-        /// <summary>How many levels are unlocked (at least 1). Winning level N unlocks level N+1.</summary>
-        public static int UnlockedLevels => Mathf.Max(1, PlayerPrefs.GetInt(UnlockedKey, 1));
-
-        /// <summary>Make sure level index 'index' (0-based) is unlocked.</summary>
-        public static void UnlockUpTo(int index)
-        {
-            if (index + 1 <= UnlockedLevels) return;
-            PlayerPrefs.SetInt(UnlockedKey, index + 1);
-            PlayerPrefs.Save();
-        }
-
         public static bool HapticsOn
         {
             get => PlayerPrefs.GetInt(HapticsKey, 1) == 1;

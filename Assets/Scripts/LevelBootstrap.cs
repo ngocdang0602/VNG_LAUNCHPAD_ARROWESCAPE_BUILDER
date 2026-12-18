@@ -39,7 +39,6 @@ namespace ArrowEscape
         private List<TextAsset> _levelFiles;
         private GridModel _model;
         private GameSession _session;
-        private readonly List<int> _addedOrder = new List<int>(); // newest last, for "remove newest"
 
         /// <summary>(session, level data, level index, level count). Fired every time a level (re)starts.</summary>
         public event Action<GameSession, LevelData, int, int> LevelStarted;
@@ -58,12 +57,8 @@ namespace ArrowEscape
             if (_transition == null && useTransition) _transition = gameObject.AddComponent<LevelTransition>();
         }
 
-        /// <summary>Set by the main menu before loading this scene: which level to start on (0 = first).</summary>
-        public static int RequestedStartLevel = -1;
-
         private void Start()
         {
-            if (RequestedStartLevel >= 0) { levelIndex = RequestedStartLevel; RequestedStartLevel = -1; }
             LoadLevel(levelIndex);
         }
 
@@ -82,8 +77,6 @@ namespace ArrowEscape
             if (kb.rKey.wasPressedThisFrame) ReloadLevel();
             if (kb.nKey.wasPressedThisFrame) NextLevel();
             if (kb.pKey.wasPressedThisFrame) PreviousLevel();
-            if (kb.backspaceKey.wasPressedThisFrame) RemoveNewestArrow();
-            if (kb.aKey.wasPressedThisFrame) AddTestArrow();
         }
 
         /// <summary>Loads a level, under the loading sweep when it's on. Ignored while a sweep is still running.</summary>
@@ -122,16 +115,11 @@ namespace ArrowEscape
             catch (Exception e) { Debug.LogError(e.Message); return; }
 
             // Throw away the old attempt. A restart is just "load the same level again".
-            if (_model != null) _model.ArrowAdded -= TrackAdded;
             _session?.Dispose();
 
             var errors = new List<string>();
             _model = LevelLoader.BuildModel(data, errors);
             foreach (var err in errors) Debug.LogWarning(err);
-
-            _addedOrder.Clear();
-            foreach (var a in _model.Arrows) _addedOrder.Add(a.Id);
-            _model.ArrowAdded += TrackAdded;
 
             _session = new GameSession(_model, lives, timeLimitSeconds, comboWindowSeconds); // a fresh session = full lives and a full clock
 
@@ -142,12 +130,8 @@ namespace ArrowEscape
             Debug.Log($"Loaded level {levelIndex + 1}/{_levelFiles.Count}: '{data.name}' " +
                       $"({data.width}x{data.height}, {_model.ArrowCount} arrows, {lives} lives)");
 
-            int finished = levelIndex;
-            _session.StateChanged += state => { if (state == SessionState.Won) GameSettings.UnlockUpTo(finished + 1); };
             LevelStarted?.Invoke(_session, data, levelIndex, _levelFiles.Count);
         }
-
-        private void TrackAdded(Arrow a) => _addedOrder.Add(a.Id);
 
         [ContextMenu("Reload Level")]
         public void ReloadLevel() => LoadLevel(levelIndex);
@@ -157,37 +141,5 @@ namespace ArrowEscape
 
         [ContextMenu("Previous Level")]
         public void PreviousLevel() => LoadLevel(levelIndex - 1);
-
-        [ContextMenu("Remove Newest Arrow")]
-        public void RemoveNewestArrow()
-        {
-            if (_model == null) return;
-            while (_addedOrder.Count > 0)
-            {
-                int id = _addedOrder[_addedOrder.Count - 1];
-                _addedOrder.RemoveAt(_addedOrder.Count - 1);
-                if (_model.RemoveArrow(id)) { Debug.Log($"Removed arrow {id}"); return; }
-            }
-        }
-
-        /// <summary>Adds a 1-cell arrow pointing Up in the first empty cell, to show runtime adding works.</summary>
-        [ContextMenu("Add Test Arrow")]
-        public void AddTestArrow()
-        {
-            if (_model == null) return;
-            for (int y = 0; y < _model.Height; y++)
-            for (int x = 0; x < _model.Width; x++)
-            {
-                var p = new Vector2Int(x, y);
-                if (!_model.IsEmpty(p)) continue;
-
-                if (_model.TryAddArrow(Direction.Up, new[] { p }, out var arrow, out var error))
-                    Debug.Log($"Added {arrow}");
-                else
-                    Debug.LogWarning(error);
-                return;
-            }
-            Debug.Log("Grid is full");
-        }
     }
 }

@@ -15,8 +15,7 @@ namespace ArrowEscape.UI
     ///   - a word (Good / Great / Awesome / Amazing) at milestones, popping up near the arrow that did it
     ///
     /// Setup: none. If the scene has no ComboUI, one is created on Play and builds its own UI.
-    /// To restyle: add ComboUI to an empty object, right-click the component > "Build UI", then change
-    /// fonts / sprites / layout of what it made. Words and milestones are in the Inspector (Milestones).
+    /// Words and milestones are in the Inspector (Milestones).
     /// </summary>
     public class ComboUI : MonoBehaviour
     {
@@ -33,7 +32,7 @@ namespace ArrowEscape.UI
         [Tooltip("Used to place words near the arrow. Found automatically if left empty.")]
         [SerializeField] private GridView gridView;
 
-        [Header("Parts (made by Build UI)")]
+        [Header("Parts (empty = made automatically)")]
         [SerializeField] private RectTransform counterRoot;
         [SerializeField] private TMP_Text counterLabel;
         [Tooltip("Shrinks from full to empty as the combo window runs out. Filled Image = uses Fill Amount, otherwise scales X.")]
@@ -66,8 +65,8 @@ namespace ArrowEscape.UI
         [SerializeField] private float wordFadeTime = 0.3f;
         [SerializeField] private float wordRise = 60f;
 
-        [Header("Build UI")]
-        [Tooltip("Font for Build UI. Empty = TMP's default font.")]
+        [Header("Look")]
+        [Tooltip("Font for the combo text. Empty = TMP's default font.")]
         [SerializeField] private TMP_FontAsset font;
 
         private GameSession _session;
@@ -270,7 +269,6 @@ namespace ArrowEscape.UI
         // ---------------------------------------------------------------- building
 
         /// <summary>Makes an overlay canvas with the counter, its bar and the word label. Safe to run again (rebuilds).</summary>
-        [ContextMenu("Build UI")]
         private void BuildUI()
         {
             var old = transform.Find("ComboCanvasContent");

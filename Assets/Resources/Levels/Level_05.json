@@ -1,6 +1,7 @@
 {
   "width": 8,
   "height": 8,
+  "arrowColor": "#479FFF",
   "arrows": [
     { "dir": "Down",  "cells": [3,6, 3,7, 4,7, 4,6] },
     { "dir": "Right", "cells": [5,4, 4,4, 3,4, 3,3] },
