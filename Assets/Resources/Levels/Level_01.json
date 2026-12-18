@@ -1,0 +1,9 @@
+{
+  "width": 3,
+  "height": 3,
+  "arrows": [
+    { "dir": "Up",    "cells": [2,2, 2,1, 2,0] },
+    { "dir": "Down",  "cells": [1,0, 1,1, 1,2] },
+    { "dir": "Up",    "cells": [0,2, 0,1, 0,0] }
+  ]
+}

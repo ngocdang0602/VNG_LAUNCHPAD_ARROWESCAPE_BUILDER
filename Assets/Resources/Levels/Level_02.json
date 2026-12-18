@@ -1,0 +1,14 @@
+{
+  "width": 5,
+  "height": 5,
+  "lives": 4,
+  "arrows": [
+    { "dir": "Up",    "cells": [3,4, 3,3, 2,3] },
+    { "dir": "Down",  "cells": [4,0, 4,1, 4,2] },
+    { "dir": "Up",    "cells": [4,4, 4,3] },
+    { "dir": "Right", "cells": [2,4, 1,4, 0,4] },
+    { "dir": "Down",  "cells": [1,0, 1,1, 0,1, 0,0] },
+    { "dir": "Down",  "cells": [3,0, 3,1, 3,2, 2,2, 2,1, 2,0] },
+    { "dir": "Down",  "cells": [1,2, 1,3, 0,3, 0,2] }
+  ]
+}

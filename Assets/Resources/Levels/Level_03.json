@@ -1,0 +1,15 @@
+{
+  "width": 5,
+  "height": 5,
+  "arrowColor": "#8C6BF0",
+  "arrows": [
+    { "dir": "Down",  "cells": [0,3, 0,4, 1,4] },
+    { "dir": "Down",  "cells": [1,1, 1,2, 1,3] },
+    { "dir": "Right", "cells": [1,0, 0,0, 0,1, 0,2] },
+    { "dir": "Right", "cells": [4,1, 3,1, 2,1] },
+    { "dir": "Right", "cells": [4,0, 3,0, 2,0] },
+    { "dir": "Down",  "cells": [2,2, 2,3] },
+    { "dir": "Right", "cells": [4,2, 3,2, 3,3] },
+    { "dir": "Left",  "cells": [2,4, 3,4, 4,4, 4,3] }
+  ]
+}

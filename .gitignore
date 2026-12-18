@@ -1,0 +1,46 @@
+# .gitignore = the list of things git should NEVER save.
+# One rule per line. "/" at the start = only in this top folder. "/" at the end = a whole folder.
+# "*" = any text, so "*.apk" means every file ending in .apk. Lines starting with # are notes.
+
+# --- 1. Unity's own working folders (Unity rebuilds these when the project opens; they're huge)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# --- 2. Builds (the APK goes in a GitHub Release instead)
+/[Bb]uild/
+/[Bb]uilds/
+*.apk
+*.aab
+*.unitypackage
+
+# --- 3. Code-editor files (Visual Studio / Rider / VS Code make these automatically)
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.user
+*.suo
+*.pdb
+
+# --- 4. Plastic SCM's own files (the other version-control tool this project used)
+.plastic/
+.utmp/
+ignore.conf
+
+# --- 5. Third-party assets that may not be shared publicly
+# Asset Store audio tool (the game doesn't use it)
+/Assets/AudioTools/
+/Assets/AudioTools.meta
+
+# --- 6. Old files
+AI_Log_updated.docx
+
+# --- 7. Windows / Mac junk
+Thumbs.db
+.DS_Store

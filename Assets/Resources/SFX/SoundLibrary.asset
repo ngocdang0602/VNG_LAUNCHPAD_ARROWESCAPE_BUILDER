@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d0fca88d36931c47aa87e2fb2bc649c, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ArrowEscape.Audio.SoundLibrary
+  masterVolume: 1
+  entries:
+  - id: 0
+    clips:
+    - {fileID: 8300000, guid: bd6af6015bf4ac149b33482ef95be088, type: 3}
+    - {fileID: 8300000, guid: 54076d10a65b0544aadf64c01c2b41ea, type: 3}
+    - {fileID: 8300000, guid: bc27f966fd09c6545aeafbff87748dc3, type: 3}
+    - {fileID: 8300000, guid: 26b05554a6c589649a352ec6dc197558, type: 3}
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  - id: 1
+    clips:
+    - {fileID: 8300000, guid: 9af8cdff606d0f34d9d61835a56a8418, type: 3}
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  - id: 2
+    clips:
+    - {fileID: 8300000, guid: a9ea9df90ffd279418727ad8eed4ac68, type: 3}
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  - id: 3
+    clips: []
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  - id: 4
+    clips:
+    - {fileID: 8300000, guid: c5bb90c8d8dc3e24b85011cd592c09a0, type: 3}
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  - id: 5
+    clips:
+    - {fileID: 8300000, guid: de8fa98851369214a85d97f5670d4fbb, type: 3}
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  - id: 6
+    clips:
+    - {fileID: 8300000, guid: 602c1a0c3a6fee34e8ef03a60f12b07a, type: 3}
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  - id: 7
+    clips:
+    - {fileID: 8300000, guid: 8dd573d33f8f15744bc6b18f22803b10, type: 3}
+    - {fileID: 8300000, guid: 856e50eb83bf5a847a91e77456fd09b5, type: 3}
+    - {fileID: 8300000, guid: 5f048f133ceb37b44a1800939adf9779, type: 3}
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  - id: 8
+    clips:
+    - {fileID: 8300000, guid: c2446a11dc146c143825480b46367907, type: 3}
+    volume: 0.8
+    pitch: {x: 0.95, y: 1.05}
+    cooldown: 0.03
+  playMusic: 1
+  music:
+  - {fileID: 8300000, guid: c9e2bb68c465b114e8c911e51d9bc4aa, type: 3}
+  shuffleMusic: 1
+  musicVolume: 0.35
+  musicFade: 2
